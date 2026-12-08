@@ -2,6 +2,7 @@
    styles (fc/ui/play.html), so a rule here wins over the screen's rule of the same weight. */
 @import url("../font.css");
 #src .mini { display:none; }    /* Switch to Live and Test bench need the laptop app; browser.js adds Run it yourself */
+[data-embed] .brand > a { display:none; }    /* in the page's stage (?embed) the page's own bar has it */
 
 /* A phone: one column that scrolls (scoreboard, stops, pitch, game buttons, robot cards) in place of one fixed screen.
    The pitch keeps its drawing, the banners and the centre overlay; the ticker has no room over a pitch this small. */
@@ -33,6 +34,6 @@
   .strip { grid-template-columns:minmax(0, 1fr); }
   .toast { bottom:var(--s-5); }
   /* In the page's stage (?embed) a phone gets the match, its buttons and the stops; the options and the robot cards
-     are one tap away on the full screen, and the page's own bar has Run it yourself. */
-  [data-embed] .strip, [data-embed] .opt, [data-embed] .ctrl .setup, [data-embed] .brand > a { display:none; }
+     are one tap away on the full screen. */
+  [data-embed] .strip, [data-embed] .opt, [data-embed] .ctrl .setup { display:none; }
 }

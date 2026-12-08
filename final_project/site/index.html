@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pupper FC: two robot dogs play soccer against each other (CS123)</title>
-<meta name="description" content="We built two robot dogs that play soccer against each other. CS123 final project, Stanford, Fall 2026. Play a match in your browser on the same code that ran the robots.">
+<meta name="description" content="We built two robot dogs that play soccer against each other. CS123 final project, Stanford, Fall 2026. Watch a match played by the same code that ran the robots.">
 <meta property="og:title" content="Pupper FC: two robot dogs play soccer against each other">
-<meta property="og:description" content="Our CS123 final project at Stanford. Play a match in your browser on the same code that ran the robots.">
+<meta property="og:description" content="Our CS123 final project at Stanford. Watch a match played by the same code that ran the robots.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shrish.io/pupperfc/">
 <meta property="og:image" content="https://shrish.io/pupperfc/media/og.jpg">
@@ -48,7 +48,7 @@
   <div class="stage">
     <iframe src="play/?embed" title="The Pupper FC operator screen, running a simulated match"></iframe>
   </div>
-  <p class="caption">This is our operator screen from Demo Day, and it is live. The Python that drove the robots is running in your browser against our simulator, so every button works. A match lasts two minutes. <a href="play/">Open it full screen</a> or <a href="#run">run it on your own laptop</a>.</p>
+  <p class="caption">This is the operator screen we used on Demo Day. Here it runs the same code against a simulator instead of the robots, and every button works. A match lasts two minutes. <a href="play/">Open it full screen</a> or <a href="#run">run it on your own laptop</a>.</p>
 </section>
 
 <section id="how">
@@ -56,15 +56,15 @@
   <p class="intro">The whole system is one loop: see, decide, act. A laptop does the seeing and deciding, and the robots do the acting. The robots carry no soccer code at all.</p>
   <ol class="loop">
     <li>
-      <h3 class="display"><span class="key">1</span> See</h3>
+      <h3 class="display">1. See</h3>
       <p>A phone hangs over the field and looks straight down. Printed tags on the four corner posts tell the laptop where the field is. A tag on each robot's back tells it where the robot is and which way it faces. The ball has no tag, so we find it by its color.</p>
     </li>
     <li>
-      <h3 class="display"><span class="key">2</span> Decide</h3>
+      <h3 class="display">2. Decide</h3>
       <p>A coach picks one robot to attack and one to defend. The attacker gets behind the ball and pushes it into the goal, aiming away from the keeper. Before a command leaves the laptop, a safety layer keeps the robots off the fences and off each other.</p>
     </li>
     <li>
-      <h3 class="display"><span class="key">3</span> Act</h3>
+      <h3 class="display">3. Act</h3>
       <p>Each robot gets a speed command over Wi-Fi: how fast to go forward, how fast to slide sideways, and how fast to turn. A small program on the robot checks who sent it and hands it to the walking program every CS123 Pupper already runs.</p>
     </li>
   </ol>
@@ -73,12 +73,11 @@
 
 <section id="demo">
   <h2 class="plate display"><span>Demo Day</span></h2>
-  <p class="intro">December 3, 2026, at CODA, in front of an audience. The scores and times are from that evening's run logs.</p>
+  <p class="intro">December 3, 2026, at CODA, in front of an audience.</p>
   <div class="results">
     <figure>
       <div class="bug">
         <div class="plate" data-team="blue" data-fill="team"><span class="team display">BLUE</span><span class="score display num">2</span></div>
-        <div class="plate mid"><span class="clock display num">5:00</span><span class="phase">last match</span></div>
         <div class="plate" data-team="red" data-fill="team-r"><span class="score display num">1</span><span class="team display">RED</span></div>
       </div>
       <figcaption>The last match of the evening, set to five minutes. Blue scored twice in the first two minutes of play, and red scored once.</figcaption>
@@ -86,26 +85,19 @@
     <figure>
       <div class="bug">
         <div class="plate" data-team="blue" data-fill="team"><span class="team display">BLUE</span><span class="score display num">0</span></div>
-        <div class="plate mid"><span class="clock display num">2:00</span><span class="phase">full time</span></div>
         <div class="plate" data-team="red" data-fill="team-r"><span class="score display num">1</span><span class="team display">RED</span></div>
       </div>
-      <figcaption>Blue scored the free kick first, which doesn't count toward the score. Red scored a minute into play. The Wi-Fi link dropped four times and the match never had to pause.</figcaption>
+      <figcaption>A two-minute match, played to full time. Blue scored the free kick first, which doesn't count toward the score. Red scored a minute into play. The Wi-Fi link dropped four times and the match never had to pause.</figcaption>
     </figure>
     <figure>
       <div class="bug">
         <div class="plate" data-team="blue" data-fill="team"><span class="team display">BLUE</span><span class="score display num">1</span></div>
-        <div class="plate mid"><span class="clock display num">0:35</span><span class="phase">e-stopped</span></div>
         <div class="plate" data-team="red" data-fill="team-r"><span class="score display num">0</span><span class="team display">RED</span></div>
       </div>
-      <figcaption>Blue scored 5 seconds into play. Then we pressed E-STOP ALL in the middle of the match. Both robots turned their motors off within a tenth of a second, and the score was kept.</figcaption>
+      <figcaption>Blue scored 5 seconds into play. At 35 seconds we pressed E-STOP ALL. Both robots turned their motors off within a tenth of a second, and the score was kept.</figcaption>
     </figure>
   </div>
-  <ul class="ticker facts">
-    <li class="tick" data-kind="goal">No robot fell in any match that evening.</li>
-    <li class="tick" data-team="blue">Blue scored with the free kick twice.</li>
-    <li class="tick">Each dropped Wi-Fi link came back within 3 seconds.</li>
-    <li class="tick">878 automated tests passed that day, and none failed.</li>
-  </ul>
+  <p class="intro">No robot fell in any match that evening. Blue scored with the free kick twice. Each time the Wi-Fi link dropped, it came back within 3 seconds.</p>
 </section>
 
 <section id="players">
@@ -143,22 +135,22 @@
   <div class="run">
   <ol class="steps-run">
     <li>
-      <h3 class="display"><span class="key">1</span> Get the code</h3>
+      <h3 class="display">1. Get the code</h3>
       <pre><code>git clone https://github.com/ShrishPremkrishna/mts_123.git
 cd mts_123/final_project</code></pre>
     </li>
     <li>
-      <h3 class="display"><span class="key">2</span> Start the app</h3>
+      <h3 class="display">2. Start the app</h3>
       <pre><code>fc/run.sh</code></pre>
       <p>The first run installs what it needs into its own Python environment.</p>
     </li>
     <li>
-      <h3 class="display"><span class="key">3</span> Open the screen</h3>
+      <h3 class="display">3. Open the screen</h3>
       <pre><code>http://127.0.0.1:8800/</code></pre>
       <p>Press Start. You are running the simulator, with no robot needed.</p>
     </li>
   </ol>
-  <div class="card">
+  <div>
     <h3 class="display">On real robots</h3>
     <p>You need two Puppers running the course's standard walking program, a phone over the field on a USB cable, a tag on each corner post, and a tag on each robot's back. Our small bridge program goes on each robot. The robots carry nothing else of ours.</p>
     <p>Start with <a href="https://github.com/ShrishPremkrishna/mts_123/blob/main/final_project/fc/HANDOFF.md">HANDOFF.md</a>, which explains the system and lists every file. Then follow the floor steps in <a href="https://github.com/ShrishPremkrishna/mts_123/blob/main/final_project/fc/RUNBOOK.md">RUNBOOK.md</a>. Learn the three ways to stop a robot before you stand one up. The exact code we ran on Demo Day is the tag <code>demo-2026-12-03</code>.</p>
