@@ -13,12 +13,14 @@ const fit = () => {
   screen.style.height = phone ? `${columnHeight}px` : `${100 / k}%`;
   screen.style.transform = `scale(${k})`;
 };
-new ResizeObserver(fit).observe(stage);
 addEventListener("message", (e) => {
   if (e.source !== screen.contentWindow || !e.data.screenHeight) return;
   columnHeight = e.data.screenHeight;
   fit();
 });
+// The screen loads while this page does. If it reported its height before the listener above existed, read it here.
+columnHeight = screen.contentDocument?.getElementById("app")?.offsetHeight || 0;
+new ResizeObserver(fit).observe(stage);
 
 // A Copy button on every command block.
 for (const pre of document.querySelectorAll("pre")) {
