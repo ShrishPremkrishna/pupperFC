@@ -107,6 +107,7 @@ All paths are under `final_project/fc/`.
 | [robot/tests/](robot/tests/) | Pi-side tests; `test_fcctl.py` and `test_estop_ros.py` need Linux (Docker) |
 | [notes/](notes/) | Dated design notes and root-cause analyses; each starts with a status line saying whether it is current |
 | [../overhead_perception/](../overhead_perception/README.md) | The camera library `eye.py` builds on |
+| [../site/](../site/README.md) | The project website, [shrish.io/pupperfc](https://shrish.io/pupperfc/): the page, and the operator screen with the app running in the browser (sim) |
 
 ## Run it (no robot needed)
 

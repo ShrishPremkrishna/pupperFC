@@ -41,8 +41,8 @@ Physics knobs (always on): sim_ball_decel (m/s^2), sim_ball_e_robot, sim_ball_e_
   sim_goal_pause_s, sim_goal_bounce (with Sim.keep_ball, autoplay: the chance a goal bounces back out of the net
   instead of resting in it; no kickoff reset), sim_walls (1 = ball bounces off every edge except goal mouths,
   0 = ball leaving the field is an "out" event and a kickoff reset), sim_trap_s (a ball
-  near a wall that stays within 10 cm for this long is a "trapped" event: the referee nudges it
-  0.35 m inward, like the accepted manual ball replacement).
+  near a wall that stays within 10 cm for this long, with a robot on it or in a corner, is a "trapped" event: the
+  referee nudges it 0.35 m inward, like the accepted manual ball replacement).
 Fences (robots): the body is an oriented footprint, sim_body_half_w x sim_body_half_l (half-width, half-length): its
   reach toward a fence at heading psi to the fence line is half_w |cos psi| + half_l |sin psi| (walking along a fence
   0.12 m, facing it 0.17 m); touching a fence, a goal net or a post (the boundary is the
@@ -634,12 +634,14 @@ class Sim:
             return
         self.ball = [bx, by, vx, vy]
         tt, tx, ty = self.trap_ref
+        at_end, at_side = abs(bx) > hl - 0.25, abs(by) > hw - 0.25
         if math.hypot(bx - tx, by - ty) > 0.10:  # a ball rattling inside 10 cm is still trapped
             self.trap_ref = (self.t, bx, by)
-        elif (self.t - tt > p["sim_trap_s"] and (abs(bx) > hl - 0.25 or abs(by) > hw - 0.25)
-              and any(math.hypot(bx - b.x, by - b.y) < br + rr + 0.03 for b in self.bots.values())):
-            nx = -math.copysign(0.35, bx) if abs(bx) > hl - 0.25 else 0.0
-            ny = -math.copysign(0.35, by) if abs(by) > hw - 0.25 else 0.0
+        elif self.t - tt > p["sim_trap_s"] and (at_end or at_side) and (
+                (at_end and at_side)    # a corner ball: the brain stands off it and waits for the referee (_corner_hold)
+                or any(math.hypot(bx - b.x, by - b.y) < br + rr + 0.03 for b in self.bots.values())):
+            nx = -math.copysign(0.35, bx) if at_end else 0.0
+            ny = -math.copysign(0.35, by) if at_side else 0.0
             self.events.append({"t": round(self.t, 3), "type": "trapped", "x": round(bx, 3), "y": round(by, 3)})
             self.ball = [bx + nx, by + ny, 0.0, 0.0]
             self.trap_ref = (self.t, bx + nx, by + ny)

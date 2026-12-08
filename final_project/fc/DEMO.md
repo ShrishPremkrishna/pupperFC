@@ -58,7 +58,7 @@ The numbers are stable: other docs cite them as "DEMO test N". "Not recorded" = 
 | 1 | **Stability**: Pupper vs Pupper at `play` 0.8, fresh batteries, 10 min total | 0 falls; `tilt20_frac` under 0.5 % of moving time | Not run as a test. Dec 3 CODA matches: no fall, `tilt20_frac` 0 |
 | 2 | **Setup drill**: cold power-on → Home all → Ready all, timed | Both READY in ≤ 8 min, twice | Not recorded |
 | 3 | **Get up** after a real fall (on its belly) | Works 3 of 3; time noted | Not recorded |
-| 4 | **One-robot game**: Who plays → one robot, Start, a person plays the ball | Runs to its end card; a hidden tag for 3 s pauses it (Resume) | **robot** Dec 3, partly: red alone (`20261203T231544Z`) and blue alone (`20261204T043713Z`); the pause and one Resume are in the logs; neither run reached its end card |
+| 4 | **One-robot game**: Who plays → one robot, Start, a person plays the ball | Runs to its end card; a hidden tag for 3 s pauses it (Resume) | **robot** Dec 3, partly: red alone (`20261203T231544Z`); its pause and one Resume are in the log; the run did not reach its end card. (`20261204T043713Z` was read from the log as blue alone; the owner says both robots played: [STATUS](STATUS.md#demo-day-dec-3-2026-coda)) |
 | 5 | **Keeper against close dribbles**: red in goal, 20 shots | No fall; saves counted | Not recorded |
 | 7 | **Battery endurance**, per pack | Minutes of stand + play from full to the 25 % warning | Not recorded |
 | 8 | **Network at the venue** | Both robots on the LAN; RTT p95 ≤ 120 ms; Space, Esc and R3 stop each robot | **robot** Dec 3: both on the LAN and E-STOP ALL worked; RTT p95 was 142-262 ms in the matches (not met); R3 not recorded |

@@ -1,7 +1,8 @@
 # Pupper FC status
 
 **Final state.** Pupper FC was demoed on Thu Dec 3, 2026 at CODA (Stanford). The release that ran is git tag
-`demo-2026-12-03`; every later commit is docs, comments and cleanup. This page says what works and how each claim
+`demo-2026-12-03`; every later commit is docs, comments and cleanup, plus the two items under
+[After the demo](#after-the-demo). This page says what works and how each claim
 was verified. When a capability changes, replace the claim; do not append.
 
 Start page: [HANDOFF.md](HANDOFF.md). Plan as run and the one open-threads list: [DEMO.md](DEMO.md). Floor procedure:
@@ -36,7 +37,7 @@ them before that; the claims can no longer be re-checked against the logs.
 | 20:17 | `041723Z` | both | Free kick abandoned (`Blue: not seen`); ended by the operator after 57 s, no play |
 | 20:18 | `041821Z` | both, 120 s match | Free kick **goal** by blue (not counted in the score), then **red 1-0** (goal at 60.6 s), played to full time. Max tilt 12.2° / 9.0°. Four link drops (three blue, one red), each back within 3 s by itself; the match never paused. Loss ≤ 0.1 %, RTT p95 262 ms blue / 176 ms red |
 | 20:21 | `042135Z` | both | Free kick skipped (END FREE KICK). **Blue 1-0** after 5.2 s of play. At 35 s (20:22:10), while the robots walked back to their spots, the operator pressed E-STOP ALL: both robots confirmed legs off within 0.1 s. Nobody resumed; the match ended itself after 3 min paused |
-| 20:37 | `043713Z` | **blue alone** (red still E-STOP-latched from 20:22 and never on camera), 300 s match | **Blue scored twice** (46.4 s, 104.7 s). Later the match paused on `NO CAMERA: no robot seen`; during the pause a goal for red was counted (2-1). Nobody resumed; it ended itself after 3 min paused. No link drop (five 0.4 s ack stalls), loss 0.3 %, RTT p95 142 ms, max tilt 19.6° |
+| 20:37 | `043713Z` | **both** (owner, Dec 7: red and blue both played), 300 s match | **Blue 2-1**: blue scored twice (46.4 s, 104.7 s), red once. The log, as read before the run folders were deleted, differs on who played: it had red E-STOP-latched from 20:22 and never on camera, and red's goal counted during a `NO CAMERA: no robot seen` pause. That reading can no longer be re-checked; the owner was at the field. Nobody resumed the pause; the match ended itself after 3 min paused. No link drop (five 0.4 s ack stalls), loss 0.3 %, RTT p95 142 ms, max tilt 19.6° |
 
 Notes on reading them:
 - No fallen-robot cutoff fired in any of these runs.
@@ -54,6 +55,19 @@ red had one 5.5 s silence; laptop to router was clean. Caveat: agents ran Wi-Fi 
 measurement, and a scan takes the radio off its channel, so part of it was self-inflicted. On red, auto-join is off
 for two saved networks (`TP-Link_03CC` on 2.4 GHz, whose saved login fails, and `TP-Link_7951`, a stranger's
 router); the profiles are still there. eduroam and Stanford Visitor were not used.
+
+## After the demo
+
+Neither item touches the robot files or the brain. The robots still hold the demo release.
+
+- **Sim referee frees corner balls** (`fc/sim.py`, Dec 7; **sim** only). The brain stands off a ball in a corner and
+  waits for a referee. The sim's referee used to free a trapped ball only when a robot was touching it, so a corner
+  ball stayed there: in 12 sim matches of 90 s (preset `play`, free kick off) the ball was in a corner 53 % of play
+  and there were 0.42 goals a match. Now a corner ball that has not moved 10 cm in `sim_trap_s` is nudged inward
+  with no robot on it: corner time 14 %, 0.62 goals a match. Tests: the `--fast` set, 878 passed.
+- **Website** ([../site/](../site/README.md), shrish.io/pupperfc): the operator screen with the app running in the
+  browser on the sim. Its own sim settings (2 min matches, `sim_trap_s` 3, no tag heading bias) are in
+  `site/play/host.py`, not in `params.json`: about 1.6 goals a match over 20 sim matches.
 
 ## Floor history (robot; blue = `mts`, red = `pupper-red`)
 
@@ -145,5 +159,5 @@ touchscreen cable. Its back-right motor fidgets (never checked). It lost all pow
 - **Batteries** drain fast (blue 44 % → 0 % in ~30 min, Nov 30). A full power loss can make the stored IMU
   correction stale ([DEMO failures](DEMO.md#failures-and-recoveries)).
 - **Keeper speed**: the walker's backward cap of 0.3 m/s limits saves ([walker-backward](notes/walker-backward.md)).
-- **Goals**: the target was ≥ 2 per game. The two-robot matches on record that reached full time ended 1-0
-  (Nov 30, Dec 2 `105229Z`, Dec 3 `041821Z`).
+- **Goals**: the target was ≥ 2 per game. One two-robot match on record met it: the last demo match, blue 2-1
+  (Dec 3 `043713Z`). The others that reached full time ended 1-0 (Nov 30, Dec 2 `105229Z`, Dec 3 `041821Z`).

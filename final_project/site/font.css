@@ -1,0 +1,4 @@
+/* The kit's display face is DIN Condensed, which only Apple systems carry. Everywhere else: Barlow Condensed, the
+   closest free face. Loaded by the page and (through browser.js) by the operator screen. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap");
+:root { --f-display:"DIN Condensed", "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif; }

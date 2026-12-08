@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pupper FC: two robot dogs play soccer against each other (CS123)</title>
+<meta name="description" content="We built two robot dogs that play soccer against each other. CS123 final project, Stanford, Fall 2026. Play a match in your browser on the same code that ran the robots.">
+<meta property="og:title" content="Pupper FC: two robot dogs play soccer against each other">
+<meta property="og:description" content="Our CS123 final project at Stanford. Play a match in your browser on the same code that ran the robots.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shrish.io/pupperfc/">
+<meta property="og:image" content="https://shrish.io/pupperfc/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2308131f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffd43b'/%3E%3C/svg%3E">
+<!-- The look is the operator screen's own kit (fc/ui/kit, copied to play/kit by build.py); site.css adds the page layout. -->
+<link rel="stylesheet" href="play/kit/tokens.css">
+<link rel="stylesheet" href="play/kit/ui.css">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="word display" href="#top">PUPPER FC</a>
+  <span class="course">CS123<span> final project</span></span>
+  <nav aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#demo">Demo Day</a>
+    <a href="#players">Players</a>
+    <a href="#photos">Video</a>
+    <a href="#writeup">Write-up</a>
+    <a href="https://github.com/ShrishPremkrishna/mts_123">Code</a>
+  </nav>
+  <a class="btn" data-tone="go" href="#run">Run it yourself</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="open">
+    <div>
+      <h1 class="display">We built two robot dogs that play soccer against each other</h1>
+      <p class="lede">Pupper FC is our CS123 final project at Stanford: a one-on-one soccer match between two Pupper robots on a small fenced field. Nobody controls them. A camera above the field sees both robots and the ball, a laptop decides what each robot should do, and the robots do it, 30 times a second. We showed it live on December 3, 2026.</p>
+    </div>
+    <img src="media/title.jpg" width="1600" height="900" alt="Pupper FC: a green robot dog and a red robot dog face each other across a soccer ball on the center line">
+  </div>
+  <div class="stage">
+    <iframe src="play/?embed" title="The Pupper FC operator screen, running a simulated match"></iframe>
+  </div>
+  <p class="caption">This is our operator screen from Demo Day, and it is live. The Python that drove the robots is running in your browser against our simulator, so every button works. A match lasts two minutes. <a href="play/">Open it full screen</a> or <a href="#run">run it on your own laptop</a>.</p>
+</section>
+
+<section id="how">
+  <h2 class="plate display"><span>How it works</span></h2>
+  <p class="intro">The whole system is one loop: see, decide, act. A laptop does the seeing and deciding, and the robots do the acting. The robots carry no soccer code at all.</p>
+  <ol class="loop">
+    <li>
+      <h3 class="display"><span class="key">1</span> See</h3>
+      <p>A phone hangs over the field and looks straight down. Printed tags on the four corner posts tell the laptop where the field is. A tag on each robot's back tells it where the robot is and which way it faces. The ball has no tag, so we find it by its color.</p>
+    </li>
+    <li>
+      <h3 class="display"><span class="key">2</span> Decide</h3>
+      <p>A coach picks one robot to attack and one to defend. The attacker gets behind the ball and pushes it into the goal, aiming away from the keeper. Before a command leaves the laptop, a safety layer keeps the robots off the fences and off each other.</p>
+    </li>
+    <li>
+      <h3 class="display"><span class="key">3</span> Act</h3>
+      <p>Each robot gets a speed command over Wi-Fi: how fast to go forward, how fast to slide sideways, and how fast to turn. A small program on the robot checks who sent it and hands it to the walking program every CS123 Pupper already runs.</p>
+    </li>
+  </ol>
+  <p class="intro">If anything goes quiet, the robots stop. Every command expires after a quarter of a second, so a crashed laptop or dropped Wi-Fi stops a robot by itself. If a robot tilts past 45 degrees, or anyone presses emergency stop, its motors turn off and stay off until a person clears it.</p>
+</section>
+
+<section id="demo">
+  <h2 class="plate display"><span>Demo Day</span></h2>
+  <p class="intro">December 3, 2026, at CODA, in front of an audience. The scores and times are from that evening's run logs.</p>
+  <div class="results">
+    <figure>
+      <div class="bug">
+        <div class="plate" data-team="blue" data-fill="team"><span class="team display">BLUE</span><span class="score display num">2</span></div>
+        <div class="plate mid"><span class="clock display num">5:00</span><span class="phase">last match</span></div>
+        <div class="plate" data-team="red" data-fill="team-r"><span class="score display num">1</span><span class="team display">RED</span></div>
+      </div>
+      <figcaption>The last match of the evening, set to five minutes. Blue scored twice in the first two minutes of play, and red scored once.</figcaption>
+    </figure>
+    <figure>
+      <div class="bug">
+        <div class="plate" data-team="blue" data-fill="team"><span class="team display">BLUE</span><span class="score display num">0</span></div>
+        <div class="plate mid"><span class="clock display num">2:00</span><span class="phase">full time</span></div>
+        <div class="plate" data-team="red" data-fill="team-r"><span class="score display num">1</span><span class="team display">RED</span></div>
+      </div>
+      <figcaption>Blue scored the free kick first, which doesn't count toward the score. Red scored a minute into play. The Wi-Fi link dropped four times and the match never had to pause.</figcaption>
+    </figure>
+    <figure>
+      <div class="bug">
+        <div class="plate" data-team="blue" data-fill="team"><span class="team display">BLUE</span><span class="score display num">1</span></div>
+        <div class="plate mid"><span class="clock display num">0:35</span><span class="phase">e-stopped</span></div>
+        <div class="plate" data-team="red" data-fill="team-r"><span class="score display num">0</span><span class="team display">RED</span></div>
+      </div>
+      <figcaption>Blue scored 5 seconds into play. Then we pressed E-STOP ALL in the middle of the match. Both robots turned their motors off within a tenth of a second, and the score was kept.</figcaption>
+    </figure>
+  </div>
+  <ul class="ticker facts">
+    <li class="tick" data-kind="goal">No robot fell in any match that evening.</li>
+    <li class="tick" data-team="blue">Blue scored with the free kick twice.</li>
+    <li class="tick">Each dropped Wi-Fi link came back within 3 seconds.</li>
+    <li class="tick">878 automated tests passed that day, and none failed.</li>
+  </ul>
+</section>
+
+<section id="players">
+  <h2 class="plate display"><span>The players</span></h2>
+  <div class="players">
+    <figure>
+      <img src="media/carlos-canino.jpg" width="1280" height="718" loading="lazy" alt="Carlos Canino: a green robot dog with a tag on its back and one paw on a soccer ball">
+      <figcaption>Plays in blue and wears tag 10. Takes the free kick, and scored with it twice on Demo Day. Scored 5 seconds into one match, and twice in the 2-1 win that closed the evening.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/bjorn-barkason.jpg" width="1280" height="718" loading="lazy" alt="Bj&ouml;rn Barkason: a red robot dog balancing a soccer ball on the tag on its back">
+      <figcaption>Plays in red and wears tag 11. The second robot we set up, copied from blue in one day. Won the two-minute match on Demo Day 1-0 and scored in the last one.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="photos">
+  <h2 class="plate display"><span>Video and photos</span></h2>
+  <figure class="film">
+    <video controls playsinline preload="none" poster="media/match.jpg" width="960" height="540">
+      <source src="media/match.mp4" type="video/mp4">
+    </video>
+    <figcaption>Two minutes of a match between the two robots, with our notes on what each one is doing. No sound.</figcaption>
+  </figure>
+  <div class="photos">
+    <figure><img src="media/red-at-the-net.jpg" width="1080" height="1440" loading="lazy" alt="The red robot seen from behind a goal net, with the other robot resting in the background"><figcaption>Red at the goal net</figcaption></figure>
+    <figure><img src="media/red.jpg" width="1080" height="1440" loading="lazy" alt="The red robot from the front: a screen with two round blue eyes, and the field's net and yellow edge behind it"><figcaption>Red, up close</figcaption></figure>
+    <figure><img src="media/blue.jpg" width="1080" height="1440" loading="lazy" alt="The blue team's robot from the front: a green body, a screen with two round blue eyes, and a printed tag on a blue plate on its back"><figcaption>Blue and its tag</figcaption></figure>
+  </div>
+</section>
+
+<section id="run">
+  <h2 class="plate display"><span>Run it yourself</span></h2>
+  <p class="intro">The match above runs in your browser. The same thing runs on your laptop with one script, and that copy can drive real robots. You need Git and Python 3.12 on macOS or Linux.</p>
+  <div class="run">
+  <ol class="steps-run">
+    <li>
+      <h3 class="display"><span class="key">1</span> Get the code</h3>
+      <pre><code>git clone https://github.com/ShrishPremkrishna/mts_123.git
+cd mts_123/final_project</code></pre>
+    </li>
+    <li>
+      <h3 class="display"><span class="key">2</span> Start the app</h3>
+      <pre><code>fc/run.sh</code></pre>
+      <p>The first run installs what it needs into its own Python environment.</p>
+    </li>
+    <li>
+      <h3 class="display"><span class="key">3</span> Open the screen</h3>
+      <pre><code>http://127.0.0.1:8800/</code></pre>
+      <p>Press Start. You are running the simulator, with no robot needed.</p>
+    </li>
+  </ol>
+  <div class="card">
+    <h3 class="display">On real robots</h3>
+    <p>You need two Puppers running the course's standard walking program, a phone over the field on a USB cable, a tag on each corner post, and a tag on each robot's back. Our small bridge program goes on each robot. The robots carry nothing else of ours.</p>
+    <p>Start with <a href="https://github.com/ShrishPremkrishna/mts_123/blob/main/final_project/fc/HANDOFF.md">HANDOFF.md</a>, which explains the system and lists every file. Then follow the floor steps in <a href="https://github.com/ShrishPremkrishna/mts_123/blob/main/final_project/fc/RUNBOOK.md">RUNBOOK.md</a>. Learn the three ways to stop a robot before you stand one up. The exact code we ran on Demo Day is the tag <code>demo-2026-12-03</code>.</p>
+  </div>
+  </div>
+</section>
+
+<section id="writeup">
+  <h2 class="plate display"><span>Write-up</span></h2>
+  <div class="writeup">
+    <nav aria-label="Write-up sections">
+      <a href="#w-problem">Problem and motivation</a>
+      <a href="#w-new">What is new</a>
+      <a href="#w-system">How the system works</a>
+      <a href="#w-seeing">Seeing the field</a>
+      <a href="#w-deciding">Deciding what to do</a>
+      <a href="#w-kick">The free kick</a>
+      <a href="#w-safety">The robot side and safety</a>
+      <a href="#w-screen">The operator screen</a>
+      <a href="#w-results">Results</a>
+      <a href="#w-limits">Limits and future work</a>
+      <a href="#w-base">What base Pupper could take from us</a>
+    </nav>
+    <article>
+      <h3 class="display" id="w-problem">Problem and motivation</h3>
+      <p>Robots that work around people need to see the world, make decisions, and move safely, all at once. A game is a simple way to test all three. We picked soccer. In our project, two Pupper robot dogs play a one-on-one soccer match on a small fenced field, and nobody controls them.</p>
+      <p>This is harder than it sounds. Pupper walks on four legs, so it never moves exactly where you tell it to. The ball rolls and bounces in ways we can't fully predict. The two robots have to compete for the same ball without crashing into each other. And because we play in front of an audience, the robots must stop the moment something goes wrong.</p>
+      <p>We wanted the show to prove four things. First, nobody is driving: our hands are visible the whole time. Second, the audience can see what each robot is thinking, because a screen shows each robot's target, path, and job. Third, the robots adapt: if we move the ball, they change their plan. Fourth, they fail safe: if a robot loses sight of itself or the laptop, it stops.</p>
+
+      <h3 class="display" id="w-new">What is new</h3>
+      <p>Most Pupper projects control one robot, and usually a person is in the loop. We built two robot dogs to play soccer against each other, with no person steering.</p>
+      <p>We also did not teach the robots to walk from scratch. Each Pupper already runs the course's walking program, which was trained in simulation to turn a command like "go forward this fast and turn this fast" into leg motion. We kept that program as the robot's "legs" and built a soccer "brain" on top of it. This let us spend our time on the game instead of on walking.</p>
+      <p>Two more pieces are new. The first is a "glass box" screen: the audience sees, live, what each robot is trying to do and why. The second is a free kick. Before kickoff, one robot kicks a placed ball with a kicking motion that we trained separately from the walking program.</p>
+
+      <h3 class="display" id="w-system">How the system works</h3>
+      <p>The whole system follows one loop: see, decide, act. A laptop does the seeing and deciding, and the robots do the acting. The loop runs 30 times per second.</p>
+      <p>First, a phone camera hangs over the field and looks straight down. The laptop reads each video frame and works out where both robots and the ball are. Next, the laptop decides what each robot should do and turns that into a speed command: how fast to go forward, how fast to slide sideways, and how fast to turn. Then it sends each robot its command over Wi-Fi. A small program on each robot passes that command to the walking program, which moves the legs.</p>
+      <p>This split was on purpose. The robots carry no soccer code at all. That keeps the robot side small and easy to check, and it lets us change the game without touching the robots.</p>
+      <p>The same brain also runs in a simple simulator on the laptop. The simulator copies the errors we measured on the real robots, like drifting while walking and the camera's small delay. We used it to test changes before trying them on the floor. But we treated floor tests, not the simulator, as the real proof.</p>
+
+      <h3 class="display" id="w-seeing">Seeing the field</h3>
+      <p>The robots can't play if we don't know where they are. So the first job is to turn camera pixels into positions on the field.</p>
+      <p>We use AprilTags for this. An AprilTag is a printed black-and-white square, like a QR code, that a camera can find and measure. We put one tag on each of the four corner posts. From these four tags, the laptop learns where the field is and how big it is. We put one more tag on each robot's back. That tag tells us where the robot is and which way it faces. The blue robot wears tag 10, and the red robot wears tag 11.</p>
+      <p>The ball has no tag, so we find it by its color. Before a match, we pick the ball's color on the screen. We used a purple ball and an orange ball, and both worked on Demo Day.</p>
+      <p>A few setup details mattered a lot. We raised the corner tags so the robots don't hide them. We used the phone's wide (0.5x) lens so the whole field fits in view. And we connected the phone by USB cable, because sending video over Wi-Fi slowed down the commands to the robots.</p>
+
+      <h3 class="display" id="w-deciding">Deciding what to do</h3>
+      <p>Once we know where everything is, each robot needs a plan. We split this into two levels: a coach for the team and a brain for each robot.</p>
+      <p>The coach picks roles. One robot attacks, and the other defends. The attacker's job is to get behind the ball and push it into the goal. It "shoots" by walking through the ball, and it aims away from the keeper. The defender either stays between the ball and its goal or stands in the goal as a keeper.</p>
+      <p>Every command then goes through a safety layer before it leaves the laptop. This layer keeps the robots off the fences and away from each other. It also limits how fast they go and how hard they speed up or brake, because sudden changes made them tip over. In our match settings, the top speed is 0.8 meters per second.</p>
+      <p>We also tuned the game to be fun to watch. Our first keeper was too good, so goals were rare. We made it react later and step toward the ball later, so the attacker has a real chance.</p>
+      <p>On top of the brains sits the match itself. A match goes: free kick, walk to kickoff spots, 3-2-1 countdown, play, goal, reset, and full time. If a robot falls, loses the link for 5 seconds, or goes missing from the camera for 3 seconds, the match pauses and keeps the score.</p>
+
+      <h3 class="display" id="w-kick">The free kick</h3>
+      <p>Walking into the ball moves it, but it isn't a real kick. So we added a free kick at the start of each match.</p>
+      <p>For the free kick, one robot stands in goal, and the other kicks a ball that a person places by hand. The kicker uses a separate kicking motion, not the walking program. While the ball is being placed, the kicker moves into its kick pose and waits. When we press KICK, it swings its paw. Then it switches back to the walking program and the match starts. A free-kick goal doesn't count toward the score. Instead, it shows off the kick and starts the game.</p>
+      <p>On Demo Day, the blue robot scored with the free kick twice.</p>
+
+      <h3 class="display" id="w-safety">The robot side and safety</h3>
+      <p>Two robots moving fast near people need to stop the moment something goes wrong. So safety shaped every part of the robot side.</p>
+      <p>Each robot runs a small "bridge" program. It takes commands from the laptop and hands them to the walking program, 50 times per second. Each command carries a secret signature, so the robot ignores messages from anyone else. Each command also expires after a quarter of a second. If the laptop crashes or the Wi-Fi drops, the commands stop coming, and the robot stops on its own.</p>
+      <p>The bridge also watches the robot's tilt sensor. If the sensor gives bad readings, the robot holds still. If the robot tilts more than 45 degrees, or if we press emergency stop, the motors turn off. An emergency stop stays on until a person clears it, so a robot never starts moving again by itself.</p>
+      <p>Getting the tilt sensor right took work. At one point it reported tilt that wasn't real, which made the robot stop for no reason. We tracked down the cause and fixed the sensor driver on both robots.</p>
+
+      <h3 class="display" id="w-screen">The operator screen</h3>
+      <p>Someone has to start the match and be ready to stop it. We built one screen for that person, and it also works as the audience's view. It is the screen at the top of this page.</p>
+      <p>The screen shows the live field, with both robots, the ball, and each robot's target and path. At the top are the two most important buttons: STOP ALL and E-STOP ALL. Beside the field are Start, Pause, Restart, and End. Each robot has its own card with its battery, its link, and buttons to stand it up or reset it.</p>
+      <p>Every button calls the same list of actions that our command-line tool uses. So the screen, the command line, and our test scripts all control the robots the same way.</p>
+
+      <h3 class="display" id="w-results">Results</h3>
+      <p>Our first goal was reliability: the robots had to play safely and keep playing through problems. On Demo Day (December 3, at CODA), they did. No robot fell in any match that evening. When we pressed E-STOP ALL in the middle of a match, both robots turned their motors off within a tenth of a second, and the score was kept. In one two-minute match, the Wi-Fi link dropped four times. Each time it came back within 3 seconds, and the match never had to pause.</p>
+      <p>The robots also scored. In one two-minute match, blue scored with the free kick, then red won the match 1-0. In another match, blue scored 5 seconds into play. In the last match of the evening, blue beat red 2-1. Blue also scored with the free kick twice that evening.</p>
+      <p>Before Demo Day, we tested on the floor step by step:</p>
+      <ul>
+        <li>Nov 24-25: the robot walked to a point within 7 cm and dribbled the ball by itself 6 out of 6 times.</li>
+        <li>Nov 27: speeds of 1.0 and 1.2 meters per second were stable, but 1.4 caused a fall. Against a person, the robot won a short game 5-1.</li>
+        <li>Nov 28: as keeper against a person's shots, blue saved 10 of 12 shots, and later 6 of 10.</li>
+        <li>Nov 30: our first full match with both robots ended red 1-0.</li>
+        <li>Dec 2: ten matches with both robots. The last three had no falls.</li>
+      </ul>
+      <p>We also wrote automated tests for the software. On Demo Day, 878 of them passed and none failed.</p>
+
+      <h3 class="display" id="w-limits">Limits and future work</h3>
+      <p>Our project worked, but it has clear limits. The biggest one is scoring. We aimed for at least two goals per game. Only the last match on Demo Day got there, at 2-1. The other matches that reached full time ended 1-0.</p>
+      <p>Most missed chances came from the fences. When the ball sits against a fence near a corner or a goal post, the attacker has no good way to push it out, so a referee has to free it. Turning near a fence can also swing the robot's body into it.</p>
+      <p>Other limits came from the hardware and the room. The Wi-Fi at CODA was much slower than at home. Commands took up to about 140-260 ms to go back and forth during matches, compared to about 12 ms at home. Batteries ran down fast: blue went from 44% to empty in about 30 minutes. And the keeper can only walk backward at 0.3 meters per second, which limits how many shots it can stop.</p>
+      <p>Several things are still untested. We never tried red as the free-kicker, we never measured the robot's body size with a ruler, and we didn't run a few of the longer floor tests we planned.</p>
+      <p>Even so, we think our project adds three things that future Pupper teams can reuse:</p>
+      <ul>
+        <li><b>A soccer stack.</b> Any team can take our camera, brain, and match code and run it on their own robots, since the robots only need the standard walking program.</li>
+        <li><b>A simulator anyone can run.</b> The whole game runs on a laptop with no robot. Teams can try ideas before they have floor time.</li>
+        <li><b>A safety link.</b> Our signed, expiring commands and latched emergency stop work for any project that drives Pupper from a laptop.</li>
+      </ul>
+
+      <h3 class="display" id="w-base">What base Pupper could take from us</h3>
+      <p>Every CS123 team starts from the same base Pupper software from the course. Most of our work was soccer, but some of it fixed or added things that any Pupper team could use. This section lists only those parts. For each one, we say what the base system did, what we changed, why it helps any team, and how much work it would take to bring into the base code. File paths are under <code>final_project/</code> in our repository.</p>
+
+      <h4>1. A more reliable tilt sensor driver</h4>
+      <dl>
+        <dt>Base system</dt><dd>The driver reads the robot's tilt sensor (an IMU, the chip that tells the robot which way is down). On our robots, it sometimes passed along broken readings: 5-8% of the readings were bad, and on red the turn-rate readings froze 37% of the time.</dd>
+        <dt>What we changed</dt><dd>We patched the driver to read the chip's messages correctly and to smooth the tilt estimate. After the fix, bad readings dropped to 0% on both robots.</dd>
+        <dt>Why it helps everyone</dt><dd>The walking program uses this sensor to stay balanced, so bad readings hurt every project, not just ours.</dd>
+        <dt>How general</dt><dd>A patch to the base driver (<code>fc/robot/imu/stock-imu-filter.patch</code>). It needs a review and a rebuild, but no other changes.</dd>
+      </dl>
+
+      <h4>2. A sensor leveling tool</h4>
+      <dl>
+        <dt>Base system</dt><dd>There was no way to correct a tilt sensor that reads "tilted" while the robot sits flat. One of our robots read about 10 degrees of tilt while sitting level, which made it stop for no reason.</dd>
+        <dt>What we added</dt><dd>A tool that measures the sensor's error while the robot sits on its stand, saves a correction, and checks it later (<code>fc/robot/imu/imu_level.py</code>, run as <code>fcctl.sh imu-level</code>).</dd>
+        <dt>Why it helps everyone</dt><dd>A sensor can drift after a repair or a dead battery. This turns a confusing bug into a 10-second fix.</dd>
+        <dt>How general</dt><dd>Works with the patched driver above. Together they are close to drop-in.</dd>
+      </dl>
+
+      <h4>3. Lying down gently instead of collapsing</h4>
+      <dl>
+        <dt>Base system</dt><dd>Turning off the leg motors (the base "stop") drops the robot onto the floor.</dd>
+        <dt>What we added</dt><dd>A second, lying-down controller that takes over the legs in the same instant the walker lets go, so the robot lowers itself. It uses the base controller code, so nothing needs rebuilding.</dd>
+        <dt>Why it helps everyone</dt><dd>Fewer hard drops means less wear on the motors and a safer stop near people.</dd>
+        <dt>How general</dt><dd>A settings change plus a start-up script (<code>fc/robot/stack_overlay.py</code>, <code>fcctl.sh down</code>). Needs some cleanup to stand alone.</dd>
+      </dl>
+
+      <h4>4. A safe way to drive Pupper from a laptop</h4>
+      <dl>
+        <dt>Base system</dt><dd>Pupper is driven by its gamepad. A program can also send speed commands, but nothing checks who sent them or stops the robot if the sender goes quiet.</dd>
+        <dt>What we added</dt><dd>A small "bridge" on the robot that only accepts signed commands from the right laptop, stops the robot if commands stop for a quarter of a second, holds still on bad sensor readings, and keeps an emergency stop on until a person clears it (<code>fc/robot/drive_bridge.py</code>, laptop side <code>fc/link.py</code>). The gamepad still overrides it.</dd>
+        <dt>Why it helps everyone</dt><dd>Any project where a laptop or AI model drives the robot needs this, from voice control to camera tracking.</dd>
+        <dt>How general</dt><dd>Close to drop-in. It feeds the base walker through the same command input the base system already has.</dd>
+      </dl>
+
+      <h4>5. One script to start, stop, and check the robot</h4>
+      <dl>
+        <dt>Base system</dt><dd>Starting the robot takes several commands, and when start-up fails it is hard to tell why.</dd>
+        <dt>What we added</dt><dd>One script for Home, Ready, Get up, lie down, emergency stop, and status (<code>fc/robot/fcctl.sh</code>). It checks that each part actually started and names the problem when one didn't. It also fixed two quiet bugs: start-up checks failing because the robot's clock jumped, and a stuck sensor connection that used to need a power cycle (<code>fc/robot/imu/i2c_recover.sh</code>).</dd>
+        <dt>Why it helps everyone</dt><dd>Start-up problems eat lab time for every team.</dd>
+        <dt>How general</dt><dd>Needs work. It assumes our folder layout, so it would need to be cut down for the base repo.</dd>
+      </dl>
+
+      <h4>6. A faster walk with no retraining</h4>
+      <dl>
+        <dt>Base system</dt><dd>The walking program was trained for speeds up to 1.5 meters per second and has a faster gait built in, but the base settings cap walking below the speed where that gait starts. Walking backward is capped at 0.3 meters per second.</dd>
+        <dt>What we found</dt><dd>These caps are just settings. We added a per-start speed cap option (<code>--speed-cap</code>, <code>--back-cap</code> in <code>fc/robot/stack_overlay.py</code>) and found the robot ran cleanly at 1.0 and 1.2 meters per second on the floor. It fell at 1.4.</dd>
+        <dt>Why it helps everyone</dt><dd>Teams can get a much faster robot without training anything.</dd>
+        <dt>How general</dt><dd>A settings change. We never tested a higher backward speed on a robot.</dd>
+      </dl>
+
+      <h4>7. Setting up a second robot quickly</h4>
+      <dl>
+        <dt>Base system</dt><dd>Each robot is set up by hand.</dd>
+        <dt>What we added</dt><dd>A script that checks a new robot and copies our software onto it (<code>fc/robot/provision/</code>), and a check that the copy on each robot matches the laptop's (<code>fc/robot/sha_check.sh</code>). We used it to clone red from blue in one day.</dd>
+        <dt>How general</dt><dd>Needs work. It is written around our project.</dd>
+      </dl>
+
+      <p>Two more pieces are useful but are not base robot code, so we list them only briefly. Our simulator copies the real walker's measured errors, so teams can test laptop-side ideas with no robot (<code>fc/sim.py</code>). And our overhead camera code turns AprilTags into robot positions, which any project with an overhead camera could reuse (<code>overhead_perception/</code>).</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="word display">PUPPER FC</span>
+  <span>CS123 final project, Stanford, Fall 2026</span>
+  <a href="https://github.com/ShrishPremkrishna/mts_123">Code on GitHub</a>
+</footer>
+
+</body>
+</html>
