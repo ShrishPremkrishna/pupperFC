@@ -1,0 +1,38 @@
+/* The operator screen on the web: what differs from the laptop app. browser.js links this file after the screen's own
+   styles (fc/ui/play.html), so a rule here wins over the screen's rule of the same weight. */
+@import url("../font.css");
+#src .mini { display:none; }    /* Switch to Live and Test bench need the laptop app; browser.js adds Run it yourself */
+
+/* A phone: one column that scrolls (scoreboard, stops, pitch, game buttons, robot cards) in place of one fixed screen.
+   The pitch keeps its drawing, the banners and the centre overlay; the ticker has no room over a pitch this small. */
+@media (max-width: 699px) {
+  :root { --root:15px; }
+  html, body { height:auto; overflow:visible; }
+  /* At least the window's height: in the page's stage, whose height follows this column (site.js), the column then
+     never gets shorter when a game button goes away, so the page under it does not jump. The pitch takes the spare room. */
+  #app { display:flex; flex-direction:column; height:auto; min-height:100vh; padding:var(--s-3); }
+  header { grid-template-columns:minmax(0, 1fr); justify-items:center; gap:var(--s-3); }
+  .brand { justify-self:stretch; justify-content:space-between; }
+  .bug .plate { height:3.2rem; padding:0 var(--s-3); gap:var(--s-3); }
+  .bug .mid { min-width:7.5rem; }
+  .bug .team { font-size:var(--t-4); }
+  .bug .clock { font-size:var(--t-5); }
+  .hr { justify-self:stretch; }
+  .hr .rec:empty { display:none; }
+  .hr .stopall { flex:1; display:grid; grid-template-columns:1fr 1fr; }
+  .bigstop { padding:var(--s-3); font-size:var(--t-4); }
+  .bigstop .key { display:none; }    /* no keyboard */
+  main { flex:1; display:flex; flex-direction:column; }
+  .pitch { flex:1 0 auto; aspect-ratio:4 / 3; }
+  .pitch .ticker { display:none; }
+  .center .title { font-size:var(--t-6); }
+  .center .sub { font-size:var(--t-2); }
+  .ctrl { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); overflow:visible; }
+  .ctrl > :not(.gbtn) { grid-column:1 / -1; }
+  .gbtn b { font-size:var(--t-4); }
+  .strip { grid-template-columns:minmax(0, 1fr); }
+  .toast { bottom:var(--s-5); }
+  /* In the page's stage (?embed) a phone gets the match, its buttons and the stops; the options and the robot cards
+     are one tap away on the full screen, and the page's own bar has Run it yourself. */
+  [data-embed] .strip, [data-embed] .opt, [data-embed] .ctrl .setup, [data-embed] .brand > a { display:none; }
+}

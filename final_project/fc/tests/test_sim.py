@@ -150,6 +150,24 @@ def test_ball_rattling_in_corner_counts_as_trapped():
     assert any(e["type"] == "trapped" for e in s.events)
 
 
+def test_referee_frees_a_corner_ball_nobody_touches():
+    """The brain stands off a corner ball and waits for the referee, so the sim's referee frees it with no robot on
+    it. A still ball on a side fence away from the corners is left alone unless a robot is on it."""
+    def events_after_3s(bx, by):
+        s = Sim(F, ROBOTS, {**OFF, "sim_trap_s": 2.0}, 0)
+        s.reset("kickoff", robots=["blue"])
+        s.bots["blue"].x, s.bots["blue"].y = 0.0, 0.0      # far from both balls
+        s.ball = [bx, by, 0.0, 0.0]
+        drive(s, {}, 3.0)
+        return s, [e for e in s.events if e["type"] == "trapped"]
+    cx, cy = F.length / 2 - F.ball_radius, F.width / 2 - F.ball_radius
+    s, trapped = events_after_3s(cx, cy)
+    assert len(trapped) == 1
+    assert abs(s.ball[0] - (cx - 0.35)) < 1e-6 and abs(s.ball[1] - (cy - 0.35)) < 1e-6     # nudged inward
+    s, trapped = events_after_3s(0.6, cy)
+    assert not trapped and s.ball[:2] == [0.6, cy]
+
+
 def test_speed_curve_matches_the_measured_walker():
     from fc.sim import vx_actual
     p = SIM_DEFAULTS
