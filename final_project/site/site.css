@@ -55,17 +55,6 @@ h1 { font-size:clamp(2.4rem, 4.3vw, 4.6rem); text-transform:uppercase; letter-sp
 .loop p, .run p { color:var(--c-ink-2); }
 @media (max-width: 40rem) { .loop li { grid-template-columns:minmax(0, 1fr); } }
 
-/* Demo Day: one score line per match (the screen's scoreboard plates), with what happened under it */
-.results { display:grid; grid-template-columns:repeat(auto-fit, minmax(19rem, 1fr)); gap:var(--s-6) var(--s-5); margin-bottom:var(--s-5); }
-.results figure { display:grid; gap:var(--s-4); align-content:start; }
-.results figcaption { color:var(--c-ink-2); }
-.bug { display:flex; justify-self:start; margin-left:.6rem; }
-.bug .plate { height:3.6rem; padding:0 var(--s-4); gap:var(--s-3); border-radius:0; }
-.bug .plate:first-child { border-radius:var(--r-panel) 0 0 var(--r-panel); }
-.bug .plate:last-child { border-radius:0 var(--r-panel) var(--r-panel) 0; }
-.bug .team { display:block; margin:0; font-size:var(--t-4); letter-spacing:.08em; }
-.bug .score { font-size:var(--t-7); color:#fff; }
-
 /* the players: the two robots' cards from our Demo Day slides, each with its record */
 .players { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap:var(--s-5); }
 .players figure { display:grid; gap:var(--s-3); align-content:start; }
