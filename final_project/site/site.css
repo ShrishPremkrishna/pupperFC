@@ -55,10 +55,8 @@ h1 { font-size:clamp(2.4rem, 4.3vw, 4.6rem); text-transform:uppercase; letter-sp
 .loop p, .run p { color:var(--c-ink-2); }
 @media (max-width: 40rem) { .loop li { grid-template-columns:minmax(0, 1fr); } }
 
-/* the players: the two robots' cards from our Demo Day slides, each with its record */
+/* the players: the two robots' cards from our Demo Day slides, side by side */
 .players { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap:var(--s-5); }
-.players figure { display:grid; gap:var(--s-3); align-content:start; }
-.players figcaption { color:var(--c-ink-2); }
 
 /* photos: three portrait pictures in a row; on a phone, a row to swipe through */
 .photos { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s-4); max-width:66rem; }
