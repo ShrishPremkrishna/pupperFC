@@ -10,7 +10,7 @@ simulator). There is no server: the app runs in the visitor's browser, in Pyodid
 | --- | --- |
 | `index.html`, `site.css`, `site.js` | The page. Its look is the screen's own kit (`fc/ui/kit`); `site.css` adds layout |
 | `font.css` | A display face for systems without DIN Condensed |
-| `media/` | The title art and the two player cards (from the Demo Day slides) the photos, and the match video (`match.mp4`, 960 px wide, no sound), all resized, no metadata |
+| `media/` | The match video (`match.mp4`, 960 px wide, no sound) and a frame from it, the two player cards from the Demo Day slides, and the photos. All resized, no metadata |
 | `play/browser.js` | Loaded first by the screen: sends its `/state`, `/api/...` and `/action` requests to the worker |
 | `play/engine.js` | The Web Worker: loads Pyodide, unpacks `fc.zip`, ticks the app 30 times a second |
 | `play/host.py` | Runs `fc.app.App` with no threads, sockets or disk, and answers the screen's requests. Holds the site's sim settings |
