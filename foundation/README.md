@@ -54,7 +54,7 @@ The checkpoint identifies the latest owned session, when its facts were observed
 | What motion constraints and reference corrections were established? | [Driver limits](results/local-driver-position-limit-audit.json), [encoder semantics](results/encoder-hardware-semantics-review.json), [absolute reference correction](results/optional2-class-seed-correction.json) |
 | Where are the selected Spider and Optional Lab 2 findings? | [Spider study](results/spider-encoder-native-reviewed.json), [Bumpy comparison](results/optional2-checked-bumpy-review.json), [Mystery trials](results/optional2-mystery-reviewed.json) |
 | Where are generated motion and secret-gate results? | [Optional Lab 3 context](results/optional3-context-20261101.json), [motion/contact evaluation](results/generated-bob-contact-extent-20261101.json) |
-| Where is the broader historical capability narrative? | [November 4 foundation overview](https://github.com/ShrishPremkrishna/mts_123/blob/59db01658ac9fe83e86ccc0b52574e5a28f43de3/foundation/README.md) |
+| Where is the broader historical capability narrative? | [November 4 foundation overview](https://github.com/ShrishPremkrishna/pupperFC/blob/59db01658ac9fe83e86ccc0b52574e5a28f43de3/foundation/README.md) |
 
 Reports under [results](results/) preserve their original dates, inputs and conclusions. Their recommendations describe those experiments. API acceptance, simulation outcomes and observed physical motion are distinct evidence. Runtime selection and present project priorities belong in the checkpoint and project brief.
 

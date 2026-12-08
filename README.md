@@ -1,6 +1,6 @@
 # CS123 Pupper
 
-The shared repository of a Stanford CS123 team (fall 2026): [ShrishPremkrishna/mts_123](https://github.com/ShrishPremkrishna/mts_123).
+The shared repository of a Stanford CS123 team (fall 2026): [ShrishPremkrishna/pupperFC](https://github.com/ShrishPremkrishna/pupperFC).
 It holds the course labs and the final project, **Pupper FC**: two Pupper quadruped robots play 1v1 soccer, driven
 by one laptop process that watches the field through an overhead camera.
 
@@ -16,7 +16,7 @@ where every file lives). Working rules for people and agents: [AGENTS.md](AGENTS
 Needs Git and Python 3.12 (`brew install python@3.12`, or point `FC_PYTHON` at any 3.12 interpreter).
 
 ```sh
-GIT_LFS_SKIP_SMUDGE=1 git clone --branch fc-v1 https://github.com/ShrishPremkrishna/mts_123.git && cd mts_123/final_project
+GIT_LFS_SKIP_SMUDGE=1 git clone --branch fc-v1 https://github.com/ShrishPremkrishna/pupperFC.git && cd pupperFC/final_project
 fc/run.sh          # first run creates ../.venv-fc from fc/requirements.txt; then open http://127.0.0.1:8800/
 ../.venv-fc/bin/python -m pytest -q --fast fc/tests fc/robot/tests                       # pre-push set, ~1.5 min
 ../.venv-fc/bin/python -m pytest -q fc/tests fc/robot/tests overhead_perception/tests   # everything, ~5 min

@@ -16,7 +16,7 @@ milestones. The scripts never label a checkpoint hardware-approved.
 Install `pupper-mjlab` in its own Python environment. Training needs NVIDIA CUDA;
 the motion geometry tests run on a CPU. Colab G4 is the preferred training and
 UniMate-generation runtime. The updated notebooks clone the `pupper-foundation`
-branch of `ShrishPremkrishna/mts_123`, resolve a single source revision, and import
+branch of `ShrishPremkrishna/pupperFC`, resolve a single source revision, and import
 the implementation from the checkout. Set `PINNED_COMMIT` to reproduce a reviewed
 revision exactly. Restart the runtime before changing imported code.
 
