@@ -11,7 +11,7 @@ The completed experiment is **Step 7 StableGait**, following the Step 6 lift-gai
 ## Start here
 
 - [Completed W&B run: 4hkyvuxh](https://wandb.ai/shrishp-stanford/mjlab/runs/4hkyvuxh) — existing results and run files.
-- [Open configured notebook in Colab](https://colab.research.google.com/github/ShrishPremkrishna/mts_123/blob/main/pupper-mjlab/lab4_runs/shrish_stablegait/CS123_StableGait_Shrish.ipynb) — use this copy for sharing or starting a new run.
+- [Open configured notebook in Colab](https://colab.research.google.com/github/ShrishPremkrishna/pupperFC/blob/main/pupper-mjlab/lab4_runs/shrish_stablegait/CS123_StableGait_Shrish.ipynb) — use this copy for sharing or starting a new run.
 - [Exact recorded settings](training-settings.json).
 - [Step 6 reference video](https://drive.google.com/file/d/1tM5Or-W3KuLJunFk66fl2r_e2eaG7vdX/view?usp=drive_link).
 - [Step 7 final-policy video](https://drive.google.com/file/d/1R9TXiXDxXtrec42yhgUol9gsqaotVXrV/view?usp=drive_link).

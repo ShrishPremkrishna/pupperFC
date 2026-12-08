@@ -24,4 +24,4 @@ The [November 3 sprint report](results/harness-sprint-20261103.json) records the
 
 R5 supplied the last owned onboard filming session. R6's November 4 staging receipt and still-open acceptance items are in the [checkpoint](results/interruption-recovery.json). The [robot procedure](HARDWARE_CHECKLIST.md) documents release selection and command effects.
 
-The [November 4 engineering handoff](https://github.com/ShrishPremkrishna/mts_123/blob/59db01658ac9fe83e86ccc0b52574e5a28f43de3/foundation/WORKSTREAMS.md) preserves the longer question-by-question source map and former plan. Current final-project decisions belong in the [project brief](../final_project/README.md).
+The [November 4 engineering handoff](https://github.com/ShrishPremkrishna/pupperFC/blob/59db01658ac9fe83e86ccc0b52574e5a28f43de3/foundation/WORKSTREAMS.md) preserves the longer question-by-question source map and former plan. Current final-project decisions belong in the [project brief](../final_project/README.md).

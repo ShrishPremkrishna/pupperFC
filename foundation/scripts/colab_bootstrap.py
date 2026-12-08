@@ -12,7 +12,7 @@ repo = pathlib.Path('/content/pupper-foundation')
 os.environ['GIT_LFS_SKIP_SMUDGE'] = '1'
 if not repo.exists():
     run(['git', 'clone', '--depth', '1', '--filter=blob:none', '--sparse', '--branch',
-         'pupper-foundation', 'https://github.com/ShrishPremkrishna/mts_123.git', str(repo)])
+         'pupper-foundation', 'https://github.com/ShrishPremkrishna/pupperFC.git', str(repo)])
 else:
     run(['git', 'pull', '--ff-only'], repo)
 run(['git', 'sparse-checkout', 'set', 'pupper-mjlab', 'pupper_gait_deploy', 'foundation', 'implicit_compliance'], repo)

@@ -59,6 +59,6 @@
     "reference": "https://drive.google.com/file/d/1tM5Or-W3KuLJunFk66fl2r_e2eaG7vdX/view?usp=drive_link",
     "final_policy": "https://drive.google.com/file/d/1R9TXiXDxXtrec42yhgUol9gsqaotVXrV/view?usp=drive_link"
   },
-  "shareable_colab": "https://colab.research.google.com/github/ShrishPremkrishna/mts_123/blob/main/pupper-mjlab/lab4_runs/shrish_stablegait/CS123_StableGait_Shrish.ipynb",
+  "shareable_colab": "https://colab.research.google.com/github/ShrishPremkrishna/pupperFC/blob/main/pupper-mjlab/lab4_runs/shrish_stablegait/CS123_StableGait_Shrish.ipynb",
   "notebook_note": "Configured copy prepared after training; no execution outputs or login credentials. Source code pinned to the recorded training commit."
 }

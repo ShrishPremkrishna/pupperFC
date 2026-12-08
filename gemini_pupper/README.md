@@ -79,4 +79,4 @@ The operator interface is `POST /operator/kick_in_place` with a JSON body such a
 
 Run `.venv-api/bin/python -m pytest -q gemini_pupper/tests/test_operator_kick.py` from the repository root for the fake-controller rehearsal.
 
-For technical background, see the [foundation reference](docs/foundation.md). The [archived package instructions](https://github.com/ShrishPremkrishna/mts_123/blob/6a6edb0bab0c4d36e14a32c7757f98c3966c10cb/gemini_pupper/README.md) and [original course agent notes](https://github.com/ShrishPremkrishna/mts_123/blob/6a6edb0bab0c4d36e14a32c7757f98c3966c10cb/gemini_pupper/AGENTS.md) preserve the stand-alone setup, exercise map, and motion design thresholds.
+For technical background, see the [foundation reference](docs/foundation.md). The [archived package instructions](https://github.com/ShrishPremkrishna/pupperFC/blob/6a6edb0bab0c4d36e14a32c7757f98c3966c10cb/gemini_pupper/README.md) and [original course agent notes](https://github.com/ShrishPremkrishna/pupperFC/blob/6a6edb0bab0c4d36e14a32c7757f98c3966c10cb/gemini_pupper/AGENTS.md) preserve the stand-alone setup, exercise map, and motion design thresholds.
