@@ -37,6 +37,7 @@ h3 { font-size:var(--t-5); text-transform:uppercase; display:flex; align-items:c
 .open video, .players img { border-radius:var(--r-panel); box-shadow:0 0 0 1px var(--c-stroke-2); }
 .open video { display:block; width:100%; height:auto; background:#000; }
 h1 { font-size:clamp(2.4rem, 4.3vw, 4.6rem); text-transform:uppercase; letter-spacing:.02em; text-wrap:balance; }
+.byline { margin-top:var(--s-3); font-size:var(--t-3); font-weight:700; color:var(--c-volt); }
 .lede { max-width:64ch; margin-top:var(--s-3); font-size:var(--t-3); color:var(--c-ink-2); }
 @media (max-width: 60rem) { .open { grid-template-columns:minmax(0, 1fr); gap:var(--s-5); } }
 /* The stage never grows taller than the window. site.js lays the screen out at 1000 px or more and scales it to fit;
