@@ -19,12 +19,12 @@ them before that; the claims can no longer be re-checked against the logs.
 
 ## Demo day (Dec 3, 2026, CODA)
 
-- **Release that ran:** tag `demo-2026-12-03` = laptop app at `0fcd688` plus the field size in `09a80e3`. Both
+- **Release that ran:** tag `demo-2026-12-03` = laptop app at `6df9ec8` plus the field size in `c8cd318`. Both
   robots held the same robot files (`sha_check` MATCH, 52 files, staged 18:35-18:42). Commits after the tag changed
   comments in `robot/` (no code: every file's syntax tree is identical to the tag's), so `sha_check` reports a
   mismatch against the robots until they are restaged; the robots hold the demo files.
 - **Owner:** "The demo went great."
-- **Tests that day (device-free):** the `--fast` set at `0fcd688`: 878 passed, 0 failed, 81 skipped, 15 deselected.
+- **Tests that day (device-free):** the `--fast` set at `6df9ec8`: 878 passed, 0 failed, 81 skipped, 15 deselected.
   The Linux-only tests were not run ([DEMO open threads](DEMO.md#open-threads-future-work)).
 - **Field and settings (robot, run folders' `params.json`):** fitted field 3.19 × 2.91 m, goal mouth 1.27 m, preset
   `play` (`max_vx` 0.8, `free_kick` blue, `gk_commit` 0.7, `gk_lag_s` 0.6, no celebration, kickoff restarts).
@@ -102,7 +102,7 @@ Run folders from before Dec 1 night were deleted on purpose (disk space); the re
 | Phone camera on its USB cable, AWDL off with the guard daemon: link RTT p95 ~12 ms at home | **robot** Dec 2 |
 | Pi clock jumps do not break start / ready deadlines (`/proc/uptime` clock) | **robot** Dec 2 |
 | Field from corner tags, `ballcal`, `rollcal`, `robotcal`; run logs, presets, `fc.ctl` | **robot** + **device-free** |
-| Bridge start crash fixed (395ecea): a bridge started while the app is sending links up | **robot** Dec 2 (Tej: both linked) |
+| Bridge start crash fixed (4a4ac40): a bridge started while the app is sending links up | **robot** Dec 2 (Tej: both linked) |
 | The app selects the phone's 0.5× lens itself | **robot** Dec 2 (Tej: switched at once) |
 | Wi-Fi power save off on a robot keeps the link usable (with it on: 187 / 323 ms to the router) | **robot** Dec 2, by hand (Tej) |
 
@@ -119,7 +119,7 @@ the floor check; the checks are in [RUNBOOK "Untested on the floor"](RUNBOOK.md#
 | **Weaker keeper in open play**: reacts 0.6 s late (`gk_lag_s`) and holds the middle until the ball is 1.54 m from its goal, fully on the ball's line at 0.7 m (`gk_commit` 0.7). Live-settable | **device-free** (brain test). In the preset for every Dec 3 match; its effect on goals was not measured |
 | **Defender stands still**: the position hold and the heading deadband each have two thresholds, so the command no longer flips on and off at rest | **device-free** (tests reproduce the Dec 2 logged pattern); **sim** (10 matches, 4 seeds): defender goal-side 83 → 84 %, turn jerk 0.32 → 0.25 |
 | **Dribble line mode**: one turn threshold (no weak 0.15 rad/s bursts from tag noise) | **device-free** |
-| **Blind-at-goal hold ignores a late whole frame** (912ee42, from Tej) | **device-free**; log replay: Dec 2 holds 3.0 % → 2.3 % of near-goal ticks |
+| **Blind-at-goal hold ignores a late whole frame** (be087d6, from Tej) | **device-free**; log replay: Dec 2 holds 3.0 % → 2.3 % of near-goal ticks |
 | **Shot** (`shot_vx`): through the ball at trot speed near the goal. **Off** in the presets | **sim** only |
 | **Gait mode** (`gait_mode`): auto (default), trot, or gallop (preset `gallop`) | trot / gallop **sim** only. **robot** for auto only: Dec 3 `20261203T231544Z`, 9 fast bursts in 123 s of play, 8 cut short ([DEMO](DEMO.md#c-design-decisions-left-open)) |
 | **A dead bridge UDP receiver exits the bridge** (code 1, `[bridge] FATAL` in `bridge.log`; the card says `Bridge stopped: ...`) | **device-free** (real bridge process on fake ROS; Docker ROS tests) |

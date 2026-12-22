@@ -2,7 +2,7 @@
 
 > **Status:** Reply to an outside code audit (Gemini), written Dec 3, 2026, before the demo that evening. **Historical**: "today" below is that day; what it calls fixed is in the demo release (robot-side parts staged on both robots), and what it left open is in [DEMO.md](../DEMO.md#d-software).
 
-Your audit of `fbb5b6b` was checked claim by claim against the code at `fa536f4` and against the Dec 2 floor logs
+Your audit of `79dabef` was checked claim by claim against the code at `dbd6baf` and against the Dec 2 floor logs
 (`fc/runs/`). Evidence labels: **robot** = floor logs, **device-free** = code reading and small probes. Nothing here
 was checked on a robot today. "Fixed today" = on `fc-v1` with tests, not yet run on a robot; "robot side" also needs
 both robots restaged. Floor checks: RUNBOOK U27-U34.
@@ -18,7 +18,7 @@ the floor logs show to be small. Verdicts below: **Real**, **Partly** (mechanism
 | # | Your claim | Verdict | Evidence | What we do |
 |---|---|---|---|---|
 | A1 | Double fsync once a second on the bridge's control thread | Real | **robot**: `MUX LOST ... mux_stalled` ×4 and `no IMU message for 642 ms` on blue in 2 of 13 Dec 2 matches, the robot zeroed ~5 s while acks kept flowing. Not proven that the fsync is the blocking call. One stall does not lay the robot down (that part is wrong) | Fixed today, robot side: the write moves to a worker thread |
-| A2 | 250 ms deadman double step; the laptop restarts its ramp at ttl + 0.10 | Partly | The step is real. The laptop rule was removed in `4afd73f`; an ack-only gap restarts nothing | Setting: `ttl_s` 0.4 on eduroam. A robot-side ramp: later |
+| A2 | 250 ms deadman double step; the laptop restarts its ramp at ttl + 0.10 | Partly | The step is real. The laptop rule was removed in `4a8fa9d`; an ack-only gap restarts nothing | Setting: `ttl_s` 0.4 on eduroam. A robot-side ramp: later |
 | A3 | Post-shaper gait snap | Real, by design | The walker hard-switches at 0.5 m/s. **robot**: 12 snaps in 344 s, tilt ≤ 7.5° | Setting, owner's call: trot for the show |
 | A4 | `vy` is cut after the rate limit and undoes the fence guard | Partly / Real | 0.30 → 0 in one tick is not reachable (worst 0.30 → 0.15 → 0). The fence part is real: kinematic probe, body at the fence line first in 24 of 49 approaches (trot: 1). Not seen on the floor | Trot removes it. The root fix (the guard caps what `shape` will pass) needs sim and floor time: later |
 | A5 | Double deadband chatter in dribble line mode | Real | **robot**: 2-4 weak turn bursts per minute of carry | Fixed today (one line in `_head_db`) |
@@ -60,7 +60,7 @@ the floor logs show to be small. Verdicts below: **Real**, **Partly** (mechanism
 | Orphan unlatched bridge after `_ready_kill` | Wrong: the latch is written before the kill | None |
 | Bridge fixes not staged; `r3.times` race; standing robot shown HOMED | Real; negligible; cosmetic (the offered Ready is the right recovery) | Restage; race fixed as a free rider |
 | NO CAMERA pause on Resume | Partly, benign: one extra click when the camera truly lost the robots | None |
-| Link loss in goal / celebrate never pauses | Closed by the 5 s rule in `54a9a38`; that rule's own wart (Resume during a Get up re-pauses once) is fixed today | — |
+| Link loss in goal / celebrate never pauses | Closed by the 5 s rule in `ac9ac5c`; that rule's own wart (Resume during a Get up re-pauses once) is fixed today | — |
 | One-screen UI "BROKEN" | Shared key: real. Lost toasts: partly (the likelier cause is an automatic Check hiding a failed Home / Ready). Warn style: real | All three fixed today |
 | Dribble ramp, `vy_vx_max`, `spin_deg`, yaw fuse "REGRESSED" | Overstated; see A4-A6 | — |
 | `aim_open_m` / `gk_lag_s` | Partly: game quality. The jockey ↔ keeper switch has one threshold (0 flips on the floor) | Later |

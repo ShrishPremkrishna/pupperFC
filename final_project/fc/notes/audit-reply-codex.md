@@ -2,7 +2,7 @@
 
 > **Status:** Reply to an outside code audit (Codex), written Dec 3, 2026, before the demo that evening. **Historical**: "today" below is that day; what it calls fixed is in the demo release (robot-side parts staged on both robots), and what it left open is in [DEMO.md](../DEMO.md#d-software).
 
-Your audit of `fbb5b6b` was checked claim by claim against the code at `fa536f4` and against the Dec 2 floor logs
+Your audit of `79dabef` was checked claim by claim against the code at `dbd6baf` and against the Dec 2 floor logs
 (`fc/runs/`). Evidence labels: **robot** = floor logs, **device-free** = code reading and small probes. Nothing here
 was checked on a robot today. "Fixed today" = on `fc-v1` with tests, not yet run on a robot; "robot side" also needs
 both robots restaged. Floor checks: RUNBOOK U27-U34.
@@ -24,14 +24,14 @@ floor logs is how often each thing happens; that is what the "Evidence" column a
 | 7 | A browser failure says the robots stopped and covers the stop buttons | Real | The overlay shows on any failed `/state` (also when the app is alive); a hung app showed no overlay at all | Fixed today: the stops stay clickable above the overlay, the text says what is known, a hung app counts as "no answer" |
 | 8a | The match clock counts ticks, so 120 s could take 180 s | Mechanism real, no effect | **robot**: 13 matches at 1.0000-1.0006 wall seconds per clock second (worst 0.1 s in 300 s). The loop sleeps to absolute deadlines | None |
 | 8b | Cold Home and Ready do not fit the window | Real | Estimates from the code's waits: Home 30-45 s, Ready ~30 s, Get up 30-45 s, re-home 2-2.5 min | Procedure: enter the window with both robots READY |
-| 9 | Hovering Home / Ready removes the button | Closed | — | Fixed in `54a9a38` (the status check runs on the click) |
+| 9 | Hovering Home / Ready removes the button | Closed | — | Fixed in `ac9ac5c` (the status check runs on the click) |
 
 ## Your tables
 
 - **Recent-fix assessment:** agreed on every row. Additions: the bridge fixes are not on the robots until the
   restage; `shot_vx` 0 was confirmed inert by a probe.
 - **Click-only coverage:** agreed; every control on `/` was traced button → op → handler. The keyboard-only Drive is
-  on the test bench, not the operator screen. After an operator E-STOP the card now leads with Get up (`fa536f4`).
+  on the test bench, not the operator screen. After an operator E-STOP the card now leads with Get up (`dbd6baf`).
   Launch, staging and Wi-Fi enrollment stay terminal steps; agents run them, the owner types only the eduroam
   password.
 - **Eduroam and Visitor:** agreed in full, including "skip custom failover". Two of your points changed our
@@ -44,7 +44,7 @@ floor logs is how often each thing happens; that is what the "Evidence" column a
   zeroed for ~5 s mid-dribble while the link kept acking). Prime suspect: a durable state-file write once a second on
   that thread. Fixed today on the robot side (the write moves to a worker thread).
 - A defender that shuffled in place and twitched its heading (single-threshold hold and turn rules; **robot**: 37-120
-  bursts a match). Fixed in `54a9a38`.
+  bursts a match). Fixed in `ac9ac5c`.
 
 ## Your physical checklist
 
